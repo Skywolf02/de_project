@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register</title>
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <div class="login-card">
+        <h1>Let's start the journey with us!</h1>
+        <p>Please Register to continue</p>
+        <form id="registerForm">
+          <input type="text" name="name" placeholder="Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="text" name="username" placeholder="Username" required>
+          <input type="password" id="password" name="password" placeholder="Password" required>
+          <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+          <button type="submit">Register</button>
+        </form>
+        <p class="message" style="color: red; margin-top: 10px;"></p>
+        <p style="margin-top: 20px;">Already have an account? <a href="index.html" style="color: #4caf50;">Login here</a></p>
+    </div>
+    <script type="module">
+        import { callApi } from '../js/api.js';
+
+        document.getElementById('registerForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const name = event.target.name.value;
+            const email = event.target.email.value;
+            const username = event.target.username.value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const messageElem = document.querySelector('.message');
+
+            if (password !== confirmPassword) {
+                messageElem.style.color = 'red';
+                messageElem.textContent = "Passwords do not match!";
+                return;
+            }
+
+            try {
+                const response = await callApi('/register', 'POST', { name, email, username, password });
+                if (response.success) {
+                    messageElem.style.color = 'green';
+                    messageElem.textContent = response.message + " Redirecting to login...";
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else {
+                    messageElem.style.color = 'red';
+                    messageElem.textContent = response.message;
+                }
+            } catch (error) {
+                messageElem.style.color = 'red';
+                messageElem.textContent = 'Network error or server unavailable.';
+                console.error('Registration error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
+

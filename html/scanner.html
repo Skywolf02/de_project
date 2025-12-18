@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vulnerability Scanner</title>
+  <link rel="stylesheet" href="../css/scanner.css" />
+</head>
+<body>
+  <button onclick="window.location.href='dashboard.html'" class="back-btn">← Back to Dashboard</button>
+
+  <div class="scanner-container">
+    <h1>Vulnerability Scanner</h1>
+    <p>Scan a target URL for potential security threats.</p>
+
+    <div class="scan-status" id="scanStatus">Idle</div>
+    <div class="progress-bar">
+      <div class="progress" id="progressBar"></div>
+    </div>
+
+    <button id="startScanBtn">Start Scan</button>
+
+    <h2>Detected Vulnerabilities</h2>
+    <ul class="vulnerability-list" id="vulnList"></ul>
+  </div>
+
+  <script type="module" src="../js/scanner.js"></script>
+</body>
+</html>
+

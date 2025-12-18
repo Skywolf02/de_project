@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <div class="login-card">
+        <h1>Welcome to secure world!</h1>
+        <p>Please log in to continue</p>
+        <form id="loginForm">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p class="message" style="color: red; margin-top: 10px;"></p>
+        <p style="margin-top: 20px;">Don't have an account? <a href="register.html" style="color: #4caf50;">Register here</a></p>
+    </div>
+    <script type="module">
+        import { callApi } from '../js/api.js';
+
+        document.getElementById('loginForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const username = event.target.username.value;
+            const password = event.target.password.value;
+            const messageElem = document.querySelector('.message');
+
+            try {
+                const response = await callApi('/login', 'POST', { username, password });
+                if (response.success) {
+                    messageElem.style.color = 'green';
+                    messageElem.textContent = response.message;
+                    
+                    window.location.href = 'dashboard.html';
+                } else {
+                    messageElem.style.color = 'red';
+                    messageElem.textContent = response.message;
+                }
+            } catch (error) {
+                messageElem.style.color = 'red';
+                messageElem.textContent = 'Network error or server unavailable.';
+                console.error('Login error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
+

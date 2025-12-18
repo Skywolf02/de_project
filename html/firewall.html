@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Firewall</title>
+  <link rel="stylesheet" href="../css/firewall.css" />
+  
+</head>
+<body>
+  <button onclick="window.location.href='dashboard.html'" class="back-btn">← Back to Dashboard</button>
+
+  <div class="container">
+    <h1> Firewall Control Panel</h1>
+
+   
+    <div class="status-section">
+      <h2>Status: <span id="firewallStatus">Loading...</span></h2>
+      <button onclick="toggleFirewall()">Toggle Firewall</button>
+    </div>
+
+    <div class="rules-section">
+      <h2>Application Rules</h2>
+      <input type="text" id="appName" placeholder="Application Name" required />
+      <select id="ruleType">
+        <option value="allow">Allow</option>
+        <option value="block">Block</option>
+      </select>
+      <button onclick="addRule()">Add Rule</button>
+      <div id="rulesList"></div>
+    </div>
+
+    <div class="logs-section">
+      <h2>Recent Connection Attempts (Simulated)</h2>
+      <ul>
+        <li>Chrome.exe → 192.168.0.1:443 </li>
+        <li>MalApp.exe → 85.23.14.5:666 </li>
+        <li>Zoom.exe → 172.217.0.46:443 </li>
+      </ul>
+    </div>
+  </div>
+
+  <script type="module" src="../js/firewall.js"></script>
+</body>
+</html>
+

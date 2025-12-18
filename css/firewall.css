@@ -1,0 +1,64 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f8;
+    color: #333;
+    margin: 0;
+    padding: 30px;
+  }
+  
+  .container {
+    padding: 100px;
+    max-width: 900px;
+    margin: auto;
+  }
+  
+  h1 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 30px;
+  }
+  
+  .status-section, .rules-section, .logs-section {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+  
+  .status-section h2 {
+    display: inline-block;
+    margin-right: 20px;
+  }
+  
+  button {
+    padding: 10px 18px;
+    border: none;
+    background: #00796b;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: #004d40;
+  }
+  
+  .rules-section input, .rules-section select {
+    padding: 10px;
+    margin: 10px 10px 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  
+  #rulesList {
+    margin-top: 20px;
+  }
+  
+  .rule-entry {
+    margin: 5px 0;
+    background: #e0f2f1;
+    padding: 10px;
+    border-radius: 6px;
+  }
+  

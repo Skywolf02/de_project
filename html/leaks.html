@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Leak Alert</title>
+  <link rel="stylesheet" href="../css/leaks.css">
+</head>
+<body>
+  <button onclick="window.location.href='dashboard.html'" class="back-btn">← Back to Dashboard</button>
+
+  <div class="container">
+    <h1> Data Leak Alert</h1>
+    <div class="form-section">
+      <input type="text" placeholder="Enter your Email or Phone Number">
+      <button>Check for Leaks</button>
+    </div>
+
+    <div class="alert-section">
+      <h2>Leak Report</h2>
+      <p class="status safe">Enter an email to check for leaks.</p>
+      <div id="leakDetails">
+        
+      </div>
+    </div>
+
+    <div class="tips">
+      <h3>Recommended Actions</h3>
+      <ul>
+        <li>Change your passwords regularly</li>
+        <li>Use a password manager</li>
+        <li>Enable 2FA wherever possible</li>
+      </ul>
+    </div>
+  </div>
+  <script type="module" src="../js/leaks.js"></script>
+</body>
+</html>
+

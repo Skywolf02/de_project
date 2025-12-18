@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Security Chatbot</title>
+  <link rel="stylesheet" href="../css/chatbot.css" />
+</head>
+<body>
+  <button onclick="goToDashboard()" class="back-btn">← Back to Dashboard</button>
+  <div class="chatbot-container">
+    <h2>Cyber Security Chatbot</h2>
+    <div class="chat-window">
+      <div class="chat-message bot-message">
+        Hello! How can I assist you with cybersecurity today?
+      </div>
+    </div>
+    <div class="chat-input-container">
+      <input type="text" placeholder="Type your question..." id="chat-input" />
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+  <script>
+    function goToDashboard() {
+      window.location.href = "../html/dashboard.html";
+    }
+  </script>
+  
+
+  <script src="../js/chatbot.js"></script>
+</body>
+</html>

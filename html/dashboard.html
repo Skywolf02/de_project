@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cyber Security Toolkit</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Cyber Security Toolkit</div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" data-page="dashboard.html">Dashboard</a></li>
+      <li><a href="password.html" data-page="password.html">Password Manager</a></li>
+      <li><a href="firewall.html" data-page="firewall.html">Firewall</a></li>
+      <li><a href="chatbot.html" data-page="chatbot.html">Chatbot</a></li>
+      <li><a href="scanner.html" data-page="scanner.html">Scanner</a></li>
+      <li><a href="leaks.html" data-page="leaks.html">Data Leak Alert</a></li>
+      <li><a href="privacy.html" data-page="privacy.html">Privacy Shield</a></li>
+      <li><a href="protection.html" data-page="protection.html">Data Protection</a></li>
+      <li><a href="sandbox.html" data-page="sandbox.html">Sandbox</a></li>
+      <li><a href="#" id="logout-btn">Logout</a></li> 
+    </ul>
+  </nav>
+
+  <div id="content">
+    <div class="dashboard-container">
+
+      <section class="cards-row">
+        <div class="card"> Firewall: <span id="firewall-status">Loading...</span></div>
+        <div class="card"> Last Scan: <span id="last-scan">Loading...</span></div>
+        <div class="card"> Passwords: <span id="password-count">Loading...</span></div>
+        <div class="card"> Data Leaks: <span id="leak-status">Loading...</span></div>
+      </section>
+    
+    
+      <section class="main-row">
+        <div class="main-card graph-section">
+          <h2>System Health</h2>
+          <canvas id="healthChart" width="300" height="200"></canvas>
+        </div>
+    
+        <div class="main-card logs">
+          <h3>Recent Logs</h3>
+          <ul id="log-list">
+            <li>[System] Welcome to your dashboard!</li>
+          </ul>
+        </div>
+    
+        <div class="main-card actions">
+          <h3>Quick Actions</h3>
+          <button onclick="runScan()">Run Scan</button>
+          <button onclick="addPassword()">Add Password</button>
+          <button onclick="enableSandbox()">Run Sandbox Code</button>
+          <button onclick="openChat()">Chat with Bot</button>
+        </div>
+      </section>
+    
+    </div>
+    
+  </div>
+ 
+  <script type="module" src="../js/dashboard.js"></script>
+  <script type="module">
+    import { callApi } from '../js/api.js';
+
+    document.getElementById('logout-btn').addEventListener('click', async (event) => {
+        event.preventDefault();
+        try {
+            const response = await callApi('/logout', 'POST');
+            if (response.success) {
+                alert(response.message);
+                window.location.href = 'index.html'; 
+            } else {
+                alert('Logout failed: ' + response.message);
+            }
+        } catch (error) {
+            console.error('Logout error:', error);
+            alert('Network error during logout.');
+        }
+    });
+  </script>
+</body>
+</html>
+
